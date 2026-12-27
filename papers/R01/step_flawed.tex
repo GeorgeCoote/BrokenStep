@@ -1,0 +1,11 @@
+Let $D\subset\Omega$ be compact with non-empty interior. We claim that for $k\in\Kin$
+\begin{equation}\label{eq:cluster}
+v_{k,n}\to A_k\,\sigma(z_k)\qquad\text{uniformly on }D .
+\end{equation}
+Let $\delta_n$ be the maximum of $\abs{z_{i,n}-z_k}$ over $D$ and over $i\in C_k$, so that $\delta_n\to0$. At a point of $D$ where $\abs{z_k}>\delta_n$, all the functions $z_{i,n}$, $i\in C_k$, have the sign of $z_k$. There $v_{k,n}$ is equal to $P_{k,n}$ or to $0$, according to this sign, and $\abs{v_{k,n}-A_k\sigma(z_k)}\le\sup_D\abs{P_{k,n}-A_kz_k}$, which tends to $0$ by Proposition~\ref{prop:P}. At the remaining points of $D$ we have $\abs{z_k}\le\delta_n$ and $\abs{z_{i,n}}\le2\delta_n$ for all $i\in C_k$. So $v_{k,n}$ and $A_k\sigma(z_k)$ are both bounded by a constant times $\delta_n$ there, and their difference tends to $0$ as well. This proves \eqref{eq:cluster}.
+
+By Proposition~\ref{prop:sort}(i) we have $v_{k,n}=0$ on $D$ for $k\notin\Kin$ and large $n$. Therefore
+\[
+\ell_n=u_n-\sum_{k=1}^Lv_{k,n}\longrightarrow u-\sum_{k\in\Kin}A_k\,\sigma(z_k)\qquad\text{in }L^1(D).
+\]
+By Lemma~\ref{lem:affine}, $\ell_n$ converges in $\A$ to some $\ell$, and \eqref{eq:limit} holds almost everywhere on $D$. The limit $\ell$ does not depend on $D$. Since $\Omega$ is a countable union of such sets $D$, \eqref{eq:limit} holds almost everywhere in $\Omega$.

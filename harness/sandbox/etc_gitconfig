@@ -1,0 +1,11 @@
+[safe]
+	directory = /home/runner/mathlib_env
+	directory = /home/runner/mathlib_env/.lake/packages/Cli
+	directory = /home/runner/mathlib_env/.lake/packages/LeanSearchClient
+	directory = /home/runner/mathlib_env/.lake/packages/Qq
+	directory = /home/runner/mathlib_env/.lake/packages/aesop
+	directory = /home/runner/mathlib_env/.lake/packages/batteries
+	directory = /home/runner/mathlib_env/.lake/packages/importGraph
+	directory = /home/runner/mathlib_env/.lake/packages/mathlib
+	directory = /home/runner/mathlib_env/.lake/packages/plausible
+	directory = /home/runner/mathlib_env/.lake/packages/proofwidgets

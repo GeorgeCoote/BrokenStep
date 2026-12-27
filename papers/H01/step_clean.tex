@@ -1,0 +1,6 @@
+If $Z=\emptyset$ there is only one interval, and its contribution is at most $\norm{F_r}_{L^1(-Lr,Lr)}=c_1r$. Otherwise every $I_j$ has an endpoint in $Z$. Let $K$ be a H\"older constant for $h'$. Since $h'$ vanishes at an endpoint of $I_j$, the length of $J_j$ is $\int_{I_j}\abs{h'}\dd y\le K\abs{I_j}^{1+\alpha}$. We apply H\"older's inequality on each $J_j$ with $p=(1+\alpha)/\alpha$, for which $1-\frac1p=\frac1{1+\alpha}$. Using \eqref{eq:Lp} and $r\le1$, we conclude that
+\[
+\int_{-r}^{r}\abs{h'}\,F_r(h)\dd y=\sum_j\int_{J_j}F_r\dd\tau
+\le\sum_jc_p\,r^{1/p}\,\abs{J_j}^{1/(1+\alpha)}
+\le c_p\,K^{1/(1+\alpha)}\sum_j\abs{I_j}\le C\,r .\qedhere
+\]

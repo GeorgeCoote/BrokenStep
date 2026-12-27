@@ -1,0 +1,9 @@
+test_papers/
+__pycache__/
+harness/state/
+results/raw/*/transcript.jsonl
+results/raw/*/workspace.tgz
+results/raw/*/stderr.txt
+results/raw/smoke-*/
+results/grades/smoke-*
+results/probe/

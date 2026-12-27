@@ -1,0 +1,5 @@
+# Keep every file byte for byte as it was graded.
+* -text
+*.png binary
+*.pdf binary
+answers/** linguist-generated=true

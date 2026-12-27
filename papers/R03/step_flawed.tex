@@ -1,0 +1,13 @@
+Let $D\subset\Omega$ be compact with non-empty interior. We claim that for $k\in\Kin$
+\begin{equation}\label{eq:cluster}
+v_{k,n}\to A_k\,\sigma(z_k)\qquad\text{uniformly on }D .
+\end{equation}
+Let $D'\subset\Omega$ be a compact set which contains a neighbourhood of $D$, and let $\delta_n>0$ be such that $\delta_n\to0$ and $\abs{z_{i,n}-z_k}\le\delta_n$ on $D'$ for all $i\in C_k$. Let $\varepsilon_n=\sup_{D'}\abs{P_{k,n}-A_kz_k}$, which tends to $0$ by Proposition~\ref{prop:P}. At a point of $D'$ where $\abs{z_k}>\delta_n$, all the functions $z_{i,n}$, $i\in C_k$, have the sign of $z_k$. There $v_{k,n}$ is equal to $P_{k,n}$ or to $0$, according to this sign, and $\abs{v_{k,n}-A_k\sigma(z_k)}\le\varepsilon_n$.
+
+It remains to consider a point $x\in D$ with $\abs{z_k(x)}\le\delta_n$. The weights $a_{i,n}$ may be unbounded, so we do not estimate the neurons one by one, but compare $x$ with points on the two sides of $H_k$. Let $\theta^{(k)}=(w,b)$ and $x^\pm=x\pm3\delta_nw$. For large $n$ the segment from $x^-$ to $x^+$ is contained in $D'$, and $2\delta_n\le\abs{z_k(x^\pm)}\le4\delta_n$. Since $w_{i,n}\cdot w\to1$ for $i\in C_k$, the functions $z_{i,n}$ are increasing along this segment for large $n$, and so each neuron in $v_{k,n}$ is monotone along it. Therefore $v_{k,n}(x)$ lies between $v_{k,n}(x^-)$ and $v_{k,n}(x^+)$. By the first part these two values differ from $A_k\sigma(z_k(x^\pm))$ by at most $\varepsilon_n$, and $0\le\sigma(z_k)\le4\delta_n$ on the segment. Hence $\abs{v_{k,n}(x)-A_k\sigma(z_k(x))}\le\varepsilon_n+8\abs{A_k}\delta_n$, which proves \eqref{eq:cluster}.
+
+By Proposition~\ref{prop:sort}(i) we have $v_{k,n}=0$ on $D$ for $k\notin\Kin$ and large $n$. Therefore
+\[
+\ell_n=u_n-\sum_{k=1}^Lv_{k,n}\longrightarrow u-\sum_{k\in\Kin}A_k\,\sigma(z_k)\qquad\text{in }L^1(D).
+\]
+By Lemma~\ref{lem:affine}, $\ell_n$ converges in $\A$ to some $\ell$, and \eqref{eq:limit} holds almost everywhere on $D$. The limit $\ell$ does not depend on $D$. Since $\Omega$ is a countable union of such sets $D$, \eqref{eq:limit} holds almost everywhere in $\Omega$.
