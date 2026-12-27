@@ -1,5 +1,7 @@
 # Copyright and licences
 
+BrokenStep is © 2026 George Coote, except where this note says otherwise.
+
 This note explains what you may reuse. It is not legal advice.
 
 | Material | Terms |

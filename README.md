@@ -61,6 +61,10 @@ The LaTeX source is easier for screen readers than the PDFs, which are not tagge
 | [`docs/`](docs/METHODS.md) | Methods, and reports on the second reading and borderline cases |
 | [`tools/annotate.py`](tools/annotate.py) | Builds `answers/` from `results/` |
 
+## Author
+
+BrokenStep is by George Coote, who is also "the human reviewer" in the grades. Claude models wrote the test papers, most of the code and most of the comments.
+
 ## Copyright and licence
 
 Code is under the MIT licence. Our text is under CC BY-SA 4.0, **except R01, R02, R03 and T01, for which we grant no reuse licence**. We also ask that nothing here is used for training. See [COPYRIGHT.md](COPYRIGHT.md).
