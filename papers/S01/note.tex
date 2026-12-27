@@ -6,3 +6,6 @@
 \BSpart{Counterexample} Take $y=(-61,\,11,\,15,\,35.5)$ and $t=35.25$. Then $\Psi_y(t)=0.25\,(1.25^2+71)\approx18.1$, while $\omega_y(t)=96.25\cdot24.25\cdot20.25\cdot(-0.25)\approx-11\,816$.
 
 \BSpart{Repair} Subtract from $\Psi_y$ the cubic polynomial that agrees with it at $y_1,\dots,y_4$. The new function vanishes at each $y_i$, so the zeros coincide, and the cubic tends to $0$ as $y\to\tau$.
+
+\BSpart{Lean} A formal proof that this step is false, for every $\delta>0$ and for $y$ arbitrarily close to $\tau$, together with a formal proof of the theorem:\\
+{\footnotesize\url{https://github.com/GeorgeCoote/BrokenStep/blob/main/lean/BrokenStep/S01/FalseStep.lean}}
