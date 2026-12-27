@@ -1,0 +1,8 @@
+% The note on the last page of the annotated version. It is not part of the test paper.
+\BSpart{Where} In Section~5, in the proof of Proposition~5.1, the cluster $v_{k,n}$ is said to be bounded by a constant times $\delta_n$ near the limiting hyperplane.
+
+\BSpart{What is wrong} Each neuron $\sigma(z_{i,n})$ is at most $2\delta_n$ there, but $v_{k,n}$ multiplies the neurons by the weights $a_{i,n}$. No bound on the weights is assumed, and they may grow faster than $1/\delta_n$. So the claimed uniform convergence on $D$ can fail.
+
+\BSpart{Counterexample} On $(-1,1)$ take $u_n(x)=n\,\sigma(x+\tfrac1n)-2n\,\sigma(x)+n\,\sigma(x-\tfrac1n)$. This is a single cluster with $\delta_n=1/n$. Its limit in $L^1$ is $0$, because its integral is $1/n$. But $u_n(0)=1$ for every $n$.
+
+\BSpart{Repair} Prove the convergence only on the set $D_\varepsilon$ where $\abs{z_k}\ge\varepsilon$, and let $\varepsilon\to0$ at the end. The hyperplanes that are left out have measure zero, so nothing is lost.

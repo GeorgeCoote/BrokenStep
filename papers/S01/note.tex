@@ -1,0 +1,8 @@
+% The note on the last page of the annotated version. It is not part of the test paper.
+\BSpart{Where} In Section~5, at the end of the paragraph of the proof of Proposition~5.1 that starts ``We take $\Phi_y=\Psi_y$'', the product $\Phi_y\,\omega_y$ is said to be positive on $J_i$ except at finitely many points.
+
+\BSpart{What is wrong} Two increasing functions that both change sign on an interval have the same sign away from their zeros only if they vanish at the same point. Here $\omega_y$ vanishes at $y_i$, but $\Psi_y$ in general does not. Between the two zeros the product is negative.
+
+\BSpart{Counterexample} Take $y=(-61,\,11,\,15,\,35.5)$ and $t=35.25$. Then $\Psi_y(t)=0.25\,(1.25^2+71)\approx18.1$, while $\omega_y(t)=96.25\cdot24.25\cdot20.25\cdot(-0.25)\approx-11\,816$.
+
+\BSpart{Repair} Subtract from $\Psi_y$ the cubic polynomial that agrees with it at $y_1,\dots,y_4$. The new function vanishes at each $y_i$, so the zeros coincide, and the cubic tends to $0$ as $y\to\tau$.
