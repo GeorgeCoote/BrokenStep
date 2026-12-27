@@ -6,3 +6,6 @@
 \BSpart{Counterexample} On $(-1,1)$ take $u_n(x)=n\,\sigma(x+\tfrac1n)-2n\,\sigma(x)+n\,\sigma(x-\tfrac1n)$. This is a single cluster with $\delta_n=1/n$. Its limit in $L^1$ is $0$, because its integral is $1/n$. But $u_n(0)=1$ for every $n$.
 
 \BSpart{Repair} Prove the convergence only on the set $D_\varepsilon$ where $\abs{z_k}\ge\varepsilon$, and let $\varepsilon\to0$ at the end. The hyperplanes that are left out have measure zero, so nothing is lost.
+
+\BSpart{Lean} A formal proof that this step is false, already in dimension one and for a sequence that satisfies all assumptions of the proof, together with a formal proof of the theorem:\\
+{\footnotesize\url{https://github.com/GeorgeCoote/BrokenStep/blob/main/lean/BrokenStep/R01/FalseStep.lean}}
