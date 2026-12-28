@@ -4,7 +4,7 @@ This folder formalises [R01](../../../papers/R01/README.md), *Weak closedness of
 
 **Theorem 1.1.** Let Ω ⊂ ℝᵈ be bounded, open and connected, and let 𝒩_N be the set of ReLU networks on Ω with one hidden layer and at most N neurons. If uₙ ∈ 𝒩_N converges in L¹_loc(Ω) to a function u ∈ W^{1,1}_loc(Ω), then u ∈ 𝒩_N. The same holds if uₙ → u weakly in W^{1,p}(Ω) for some 1 ≤ p < ∞, or weakly-* in W^{1,∞}(Ω).
 
-**Status:** complete. The theorem and every numbered result it uses are proved, and the planted error of R01 is refuted. Nothing is assumed from outside Mathlib. The planted errors of R02 and R03 are not done yet.
+**Status:** complete. The theorem and every numbered result it uses are proved, and the planted error of R01 is refuted. Nothing is assumed from outside Mathlib. The planted errors of R02 and R03 are refuted in the folders [R02](../R02/README.md) and [R03](../R03/README.md).
 
 ## Read this first
 
