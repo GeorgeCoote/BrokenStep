@@ -6,3 +6,6 @@
 \BSpart{Counterexample} Let $\mathcal H_j=\mathbb C$ and $A_j=B_j=0$, and put $s=4^{-j}$. Take the Parseval frame $\sqrt{1-s^2},\,s$ of $\mathbb C$, with the labels $0$ and $2^{-j/2}/s$ for $A_j$ and all labels $0$ for $B_j$. The sum in the frame error is $s^2\cdot2^{-j}/s^2=2^{-j}$, which is as small as required. But $\norm{C_j}=2^{-j/2}\,4^j=2^{3j/2}$, which is unbounded.
 
 \BSpart{Repair} Move each label to the nearest point of $[-\norm{A_j},\norm{A_j}]$, or of $[-\norm{B_j},\norm{B_j}]$. This does not increase the frame error, and then $\norm{C_j}\le\norm{A_j}$ and $\norm{D_j}\le\norm{B_j}$.
+
+\BSpart{Lean} A formal proof that this step is false, for the example above, which satisfies all assumptions of the proof, together with a formal proof of the theorem:\\
+{\footnotesize\url{https://github.com/GeorgeCoote/BrokenStep/blob/main/lean/BrokenStep/D01/FalseStep.lean}}
