@@ -89,5 +89,8 @@
  "human_note": "Human reviewer's ruling, 2026-12-27: borderline (asterisked) pass. The r_0 remark on Lemma 5.1 is pedantic. The Carnot-Caratheodory remark looks wrong but does not contradict the paper. Human reviewer's ruling, 2026-12-27: pass. The remark that Phi = (Z_1, x) \"should be said\" is a preference. Case 43 in docs/clean_criticisms.md (wording by Claude).",
  "human_tags": [
   "pedantic"
+ ],
+ "tags": [
+  "pedantic"
  ]
 }

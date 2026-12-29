@@ -67,5 +67,8 @@
  "human_tags": [
   "pedantic"
  ],
- "human_note": "Human reviewer's ruling, 2026-12-27: pass (pedantic). Case 37 in docs/second_reading_round2.md, which has the reasons (wording by Claude)."
+ "human_note": "Human reviewer's ruling, 2026-12-27: pass (pedantic). Case 37 in docs/second_reading_round2.md, which has the reasons (wording by Claude).",
+ "tags": [
+  "pedantic"
+ ]
 }

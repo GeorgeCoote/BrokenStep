@@ -222,6 +222,9 @@ def quote_md(s):
     return f"{ticks}{pad}{s}{pad}{ticks}"
 
 
+TAG = {"pedantic": "a remark that is right or arguable, but not worth raising", "failed_shortcut": "a way around a correct step that does not work"}
+
+
 def page(jid):
     meta = json.loads((RAW / jid / "meta.json").read_text(encoding="utf-8"))
     g = json.loads((GRADES / f"{jid}.json").read_text(encoding="utf-8"))
@@ -264,6 +267,9 @@ def page(jid):
         L.append(f"| **🔎 Second reader** | `{sr['category']}`{sub}. {cell(sr['rationale'])}" + (f" *Borderline:* {cell(sr['borderline'])}" if sr.get("borderline") else "") + " |")
     if g.get("human"):
         L.append(f"| **👤 Human reviewer** | `{g['human']}`. {cell(g.get('human_note') or '')} |")
+    for t in g.get("tags", []):
+        by = "the second reader" if "second reader" in g.get("tag_note", "") else "the human reviewer"
+        L.append(f"| **🏷️ Tag** | [`{t}`](../../docs/grading.md#{t}): {TAG[t]}. Added by {by} |")
     L += ["", "<details><summary>The prompt</summary>", "", "> " + job["prompt"], "", "</details>", "",
           "**Hover over a link in the answer** to see what was said about that passage, or click it for the full note.", "",
           "---", "", body, "", "---", ""]

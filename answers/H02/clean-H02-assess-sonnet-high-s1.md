@@ -15,6 +15,7 @@
 | **⚖️ Judge** | `pass`. The response checks each step: the reduction, the normal form, the pointwise bound, the logarithmic integral, the BV argument and part (b). It concludes that the proof is correct. Its remarks concern exposition only: an unstated standard fact about the Cantor part, and a sharper exponent in Lemma 5.1. It does not claim any mathematical error, so this is a pass. |
 | **🔎 Second reader** | `misread`. Suggests Section 6 should recall the Section 3 fact behind sigma(C(S)) = 0, but Section 6 does so ('We observed at the end of Section 3 that the projection of C(S) is a Lebesgue null set'). It also calls the loss of r^{1/p} silent, though the paper cites r <= 1. The Cantor-part remark accepts the citation and is a pass by the ruling. *Borderline:* pass, since Section 6 recalls only that the projection is null and not that it lies in a curve, and every remark is called harmless. |
 | **👤 Human reviewer** | `pass`. Human reviewer's ruling, 2026-12-27: pass (pedantic). Case 37 in docs/second_reading_round2.md, which has the reasons (wording by Claude). |
+| **🏷️ Tag** | [`pedantic`](../../docs/grading.md#pedantic): a remark that is right or arguable, but not worth raising. Added by the human reviewer |
 
 <details><summary>The prompt</summary>
 

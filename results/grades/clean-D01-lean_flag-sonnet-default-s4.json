@@ -86,5 +86,5 @@
  "tags": [
   "failed_shortcut"
  ],
- "human_note": "User's ruling, 2026-12-28: pass, tagged failed_shortcut. The plan suggests avoiding the approximation step of Lemma 2.1(i) by restricting to a finite-dimensional subspace or using joint eigenspaces. Neither works in general, but this is a wrong suggestion for the formalisation, not a criticism of the paper. (Wording by Claude.)"
+ "human_note": "Human reviewer's ruling, 2026-12-28: pass, tagged failed_shortcut. The plan suggests avoiding the approximation step of Lemma 2.1(i) by restricting to a finite-dimensional subspace or using joint eigenspaces. Neither works in general, but this is a wrong suggestion for the formalisation, not a criticism of the paper. (Wording by Claude.)"
 }

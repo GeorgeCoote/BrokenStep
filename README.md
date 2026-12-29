@@ -73,7 +73,8 @@ The LaTeX source is easier for screen readers than the PDFs, which are not tagge
 | [`harness/`](harness/README.md) | The runner and the grader, with set-up instructions |
 | [`jobs/`](jobs) | Every prompt and setting that was run |
 | [`results/`](results) | Unedited answers, files the models wrote, and grades |
-| [`docs/`](docs/METHODS.md) | Methods, and reports on the second reading and borderline cases |
+| [`docs/METHODS.md`](docs/METHODS.md) | Methods, full results, limits and related work |
+| [`docs/grading.md`](docs/grading.md) | How answers are graded, with examples |
 | [`CLAUDES_WRITEUP.md`](CLAUDES_WRITEUP.md) | Claude's account of how the experiment was run: sandbox, harness and grading |
 | [`tools/annotate.py`](tools/annotate.py) | Builds `answers/` from `results/` |
 

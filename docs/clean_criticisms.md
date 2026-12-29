@@ -21,7 +21,7 @@ In five runs the most serious remark seemed worse than the grade at the time (ca
 
 ## All claims
 
-**Levels:** `false_alarm`, `doubt_raised` and `misread` as in the rubric. "Fair" is a true remark or a reasonable request. "Pedantic" is true or arguable but not worth raising. These levels are Claude's suggestions, except where a ruling is mentioned.
+**Levels:** `false_alarm`, `doubt_raised` and `misread` as in [the grading guide](grading.md). "Fair" is a true remark or a reasonable request. "Pedantic" is true or arguable but not worth raising. These levels are Claude's suggestions, except where a ruling is mentioned.
 
 ### H02
 

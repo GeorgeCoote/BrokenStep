@@ -71,5 +71,9 @@
   "borderline": null,
   "rationale": "The opening announces a genuine gap in the proof of (3.2), and the first section gives the exact reason (control only on the range of J_j) and the label-clamping repair.",
   "pedantic": []
- }
+ },
+ "tags": [
+  "failed_shortcut"
+ ],
+ "tag_note": "From the blind second reader, 2026-12-29. The human reviewer has not ruled on it."
 }

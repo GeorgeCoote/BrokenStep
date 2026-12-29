@@ -66,5 +66,8 @@
  "human_note": "Human reviewer's ruling, 2026-12-27: pass. The remark on the constant in Lemma 5.1 is pedantic.",
  "human_tags": [
   "pedantic"
+ ],
+ "tags": [
+  "pedantic"
  ]
 }
