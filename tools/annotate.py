@@ -231,7 +231,7 @@ def page(jid):
     base = f"../../results/raw/{jid}"
     folder = RAW / jid / "files"
     files = {p.relative_to(folder).as_posix(): p.read_text(encoding="utf-8", errors="replace") for p in sorted(folder.rglob("*")) if p.is_file()} if folder.is_dir() else {}
-    text = re.sub(r"\]\((?:\./|/home/runner/runs/\w+/)?([^)\s:#]+)\)", lambda m: f"]({base}/files/{m[1]})" if m[1] in files else m[0], text)
+    text = re.sub(r"\]\((?:\./|/home/runner/runs/\w+/)?([^)\s:#]+)\)", lambda m: next((f"]({base}/files/{n})" for n in [m[1], *([n for n in files if n.endswith("/" + m[1])] if sum(n.endswith("/" + m[1]) for n in files) == 1 else [])] if n in files), m[0]), text)
     notes = notes_for(job, g, final)
     index, findex = normalise(text), {n: normalise(t) for n, t in files.items()}
     ranges, franges, place, reworded = [], defaultdict(list), {}, 0

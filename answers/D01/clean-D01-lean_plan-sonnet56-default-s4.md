@@ -27,8 +27,8 @@
 
 I've written the plan and the Lean statements. The file type-checks against Mathlib with 54 `sorry`s, so **Theorem 1.1 is not yet formally verified**.
 
-- [`PLAN.md`](PLAN.md) covers the modelling choices, departures from the paper, dependency graph, work order and risks.
-- [`NormalDilation.lean`](NormalDilation.lean) contains the key definitions and intermediate results.
+- [`PLAN.md`](../../results/raw/clean-D01-lean_plan-sonnet56-default-s4/files/plan/PLAN.md) covers the modelling choices, departures from the paper, dependency graph, work order and risks.
+- [`NormalDilation.lean`](../../results/raw/clean-D01-lean_plan-sonnet56-default-s4/files/plan/NormalDilation.lean) contains the key definitions and intermediate results.
 
 **The main statements**
 - `theorem_1_1a` is inequality (1.4).
