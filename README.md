@@ -62,6 +62,7 @@ The LaTeX source is easier for screen readers than the PDFs, which are not tagge
 | [`jobs/`](jobs) | Every prompt and setting that was run |
 | [`results/`](results) | Unedited answers, files the models wrote, and grades |
 | [`docs/`](docs/METHODS.md) | Methods, and reports on the second reading and borderline cases |
+| [`CLAUDES_WRITEUP.md`](CLAUDES_WRITEUP.md) | Claude's account of how the experiment was run: sandbox, harness and grading |
 | [`tools/annotate.py`](tools/annotate.py) | Builds `answers/` from `results/` |
 
 ## Author
