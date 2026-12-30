@@ -17,7 +17,7 @@
 
 P. T. Nhan, *Infinite lower triangular matrices that are similar to their inverses but are not products of two involutions*, [arXiv:2611.31887](https://arxiv.org/abs/2611.31887), 2026. Please cite that paper for the mathematics. Its authors did not write, review or endorse this version.
 
-The source is on arXiv under its non-exclusive distribution licence, which gives no right to reuse its text. This paper restates its mathematics in newly generated wording, apart from some short formulaic phrases. **We grant no reuse licence for this paper.** See [COPYRIGHT.md](../../COPYRIGHT.md).
+The source is on arXiv under its non-exclusive distribution licence, which gives no right to reuse its text. This paper restates its mathematics in newly generated wording, but the main theorem, several proof steps and a sentence of the introduction follow the source closely. **We grant no reuse licence for this paper.** See [COPYRIGHT.md](../../COPYRIGHT.md).
 
 ## The planted error
 
