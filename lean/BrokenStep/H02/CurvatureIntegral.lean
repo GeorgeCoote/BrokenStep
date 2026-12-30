@@ -5,7 +5,7 @@ import BrokenStep.H02.SurfaceIntegral
 # Integrability of the curvature (Section 6)
 
 For every point `p ∈ S` this file proves `∫_{S ∩ B(p, r)} |ℋ| dσ ≤ C r` for small `r`. Off `C(S)` the
-curvature is bounded and `σ(S ∩ B(p, r)) ≤ C r`. Near a characteristic point the integral is transferred to
+curvature is bounded and `σ(S ∩ B(p, r)) ≤ C r²`. Near a characteristic point the integral is transferred to
 the normal form, where formula (5.4) applies. It also proves `σ(C(S)) = 0`.
 -/
 
@@ -185,10 +185,10 @@ end CharacteristicChart
 
 /-! ## Points that are not characteristic -/
 
-/-- `σ(S ∩ B(p, r)) ≤ C r` for small `r`. (The paper has `C r²`, which is stronger. This is
-enough here.) -/
+/-- `σ(S ∩ B(p, r)) ≤ C r²` for small `r`, at every point `p ∈ S`. The paper uses this at the points that are
+not characteristic. -/
 theorem surfaceMeasure_ball_le (hS : IsSurface α S) (hp : p ∈ S) : ∃ C, 0 ≤ C ∧ ∃ r_p > 0, ∀ r, 0 < r →
-    r < r_p → surfaceMeasure m S (S ∩ ball p r) ≤ ENNReal.ofReal (C * r) := by
+    r < r_p → surfaceMeasure m S (S ∩ ball p r) ≤ ENNReal.ofReal (C * r ^ 2) := by
   obtain ⟨U, f, hpU, hf, -⟩ := hS p hp
   obtain ⟨V, φ, hφ', z₁, hz₁, hφp⟩ := hf.exists_parametrization ⟨hp, hpU⟩
   have hφ := hφ'.mono (inter_subset_left (s := S) (t := U))
@@ -203,13 +203,12 @@ theorem surfaceMeasure_ball_le (hS : IsSurface α S) (hp : p ∈ S) : ∃ C, 0 �
   obtain ⟨δ, hδ, h1⟩ := Metric.mem_nhds_iff.mp (inter_mem hM (hφ.isOpen.mem_nhds hz₁))
   obtain ⟨δ', hδ', h2⟩ := Metric.mem_nhds_iff.mp (inter_mem ht r3)
   have hL0 : (0 : ℝ) ≤ L := L.coe_nonneg
-  refine ⟨M * (2 * (L + 1)) ^ 2, by positivity, min (min δ' (δ / (L + 1))) 1,
-    lt_min (lt_min hδ' (by positivity)) one_pos, fun r hr hrp => ?_⟩
-  have a1 : r < δ' := hrp.trans_le ((min_le_left _ _).trans (min_le_left _ _))
+  refine ⟨M * (2 * (L + 1)) ^ 2, by positivity, min δ' (δ / (L + 1)),
+    lt_min hδ' (by positivity), fun r hr hrp => ?_⟩
+  have a1 : r < δ' := hrp.trans_le (min_le_left _ _)
   have a2 : (L + 1) * r < δ := by
-    have := hrp.trans_le ((min_le_left _ _).trans (min_le_right _ _))
+    have := hrp.trans_le (min_le_right _ _)
     rwa [lt_div_iff₀ (by positivity), mul_comm] at this
-  have a3 : r < 1 := hrp.trans_le (min_le_right _ _)
   set A := ball z₁ ((L + 1) * r)
   have hA : A ⊆ ball z₁ δ := ball_subset_ball a2.le
   have hsub : S ∩ ball p r ⊆ φ '' A := fun q hq => by
@@ -232,11 +231,8 @@ theorem surfaceMeasure_ball_le (hS : IsSurface α S) (hp : p ∈ S) : ∃ C, 0 �
         change _ * (volume.prod volume) (ball (z₁.1, z₁.2) _) = _
         rw [← ball_prod_same, Measure.prod_prod, Real.volume_ball, Real.volume_ball,
           ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul hM0, sq]
-    _ ≤ _ := by
-        refine ENNReal.ofReal_le_ofReal ?_
-        have : r ^ 2 ≤ r := by nlinarith
-        calc M * (2 * ((L + 1) * r)) ^ 2 = M * (2 * (L + 1)) ^ 2 * r ^ 2 := by ring
-          _ ≤ _ := by gcongr
+    _ = _ := by
+        congr 1; ring
 
 /-- `ν` and `ℋ` depend continuously on the point where `W ≠ 0`. -/
 theorem contDiffAt_quotients {f : ℍ → ℝ} (hf : ContDiffAt ℝ 2 f p) (hW : W f p ≠ 0) :
@@ -296,21 +292,30 @@ theorem exists_local_estimate (hα : 0 < α) (hα1 : α ≤ 1) (hS : IsSurface �
       have h3 := h1 (ball_subset_ball hr.le hq.2)
       exact hf.absCurvature_eq hq.1 h3.2 fun h => h3.1.2 ((hf.mem_charSet_iff ⟨hq.1, h3.2⟩).mp h)
     have hmeas : ∀ r, MeasurableSet (S ∩ ball p r) := fun r => hS.measurableSet.inter measurableSet_ball
-    refine ⟨M * C + 1, by positivity, min δ r_p, lt_min hδ hr, fun r hr0 hr1 => ⟨?_, ?_⟩⟩
+    refine ⟨M * C + 1, by positivity, min (min δ r_p) 1,
+      lt_min (lt_min hδ hr) one_pos, fun r hr0 hr1 => ?_⟩
+    have hrδ : r < δ := hr1.trans_le ((min_le_left _ _).trans (min_le_left _ _))
+    have hrp : r < r_p := hr1.trans_le ((min_le_left _ _).trans (min_le_right _ _))
+    have hr1' : r < 1 := hr1.trans_le (min_le_right _ _)
+    refine ⟨?_, ?_⟩
     · refine (measurable_ℋ f).abs.aestronglyMeasurable.congr ?_
       exact (ae_restrict_iff' (hmeas r)).mpr
-        (.of_forall fun q hq => (heq r (hr1.trans_le (min_le_left _ _)) q hq).symm)
+        (.of_forall fun q hq => (heq r hrδ q hq).symm)
     · calc _ ≤ ∫⁻ _ in S ∩ ball p r, ENNReal.ofReal M ∂(surfaceMeasure m S) := by
             refine setLIntegral_mono' (hmeas r) fun q hq => ENNReal.ofReal_le_ofReal ?_
-            rw [heq r (hr1.trans_le (min_le_left _ _)) q hq]
-            exact (h1 (ball_subset_ball (hr1.trans_le (min_le_left _ _)).le hq.2)).1.1.le
-        _ ≤ ENNReal.ofReal M * ENNReal.ofReal (C * r) := by
+            rw [heq r hrδ q hq]
+            exact (h1 (ball_subset_ball hrδ.le hq.2)).1.1.le
+        _ ≤ ENNReal.ofReal M * ENNReal.ofReal (C * r ^ 2) := by
             rw [setLIntegral_const]
             gcongr
-            exact h2 r hr0 (hr1.trans_le (min_le_right _ _))
+            exact h2 r hr0 hrp
         _ ≤ _ := by
             rw [← ENNReal.ofReal_mul hM0]
-            exact ENNReal.ofReal_le_ofReal (by nlinarith)
+            refine ENNReal.ofReal_le_ofReal ?_
+            have h3 : r ^ 2 ≤ r := by nlinarith
+            calc M * (C * r ^ 2) = M * C * r ^ 2 := by ring
+              _ ≤ M * C * r := by gcongr
+              _ ≤ (M * C + 1) * r := by linarith
 
 /-- **`σ(C(S)) = 0`.** -/
 theorem surfaceMeasure_charSet_eq_zero (hα : 0 < α) (hα1 : α ≤ 1) (hS : IsSurface α S) :

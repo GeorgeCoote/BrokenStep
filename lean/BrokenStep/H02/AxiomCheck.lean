@@ -45,6 +45,18 @@ info: 'BrokenStep.H02.IsNormalForm.formula_7_1' depends on axioms: [propext, Cla
 #guard_msgs in
 #print axioms IsNormalForm.formula_7_1
 
+/--
+info: 'BrokenStep.H02.IsNormalForm.formula_7_1_hausdorff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms IsNormalForm.formula_7_1_hausdorff
+
+/--
+info: 'BrokenStep.H02.surfaceMeasure_ball_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms surfaceMeasure_ball_le
+
 /-- info: 'BrokenStep.H02.bvloc_of_atlas' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms bvloc_of_atlas

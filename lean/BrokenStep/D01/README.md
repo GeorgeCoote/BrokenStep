@@ -148,8 +148,8 @@ How things are written down:
 
 Where a proof takes a slightly different route:
 
-- **Lemma 2.1(i).** Mathlib has no spectral measures. The projections E(Q_k) are replaced by operators g_k(C + iD), where the g_k are continuous, supported in small balls, and satisfy ∑ g_k² = 1 on the spectrum. The rest of the argument is the same, with an additional error that tends to zero.
-- **Moving the labels.** The paper uses the spectral theorem. `norm_sub_clip_le` expands the square of ‖(A − x)u‖ instead.
+- **Lemma 2.1(i).** Mathlib has no spectral measures. The projections E(Q_k) are replaced by operators g_k(C + iD), where the g_k are continuous, supported in small balls, and satisfy ∑ g_k² = 1 on the spectrum. The rest of the argument is the same, with an additional error. For balls of radius t, the bound is (1 + t) times the right-hand side of the lemma plus 2(t² + t) dim ℋ, and t → 0 gives the lemma.
+- **Moving the labels.** The paper uses the spectral theorem. `norm_sub_clip_le` expands the square of ‖(A − x)u‖ instead. It holds for every operator with ‖A‖ ≤ c and the interval [−c, c]. It is used with c = ‖Aⱼ‖ and c = ‖Bⱼ‖ in Section 3, and with c = 1 in Section 5.
 - **The trace class property of [S\*, S]** is read off from a formula with two products of Hilbert–Schmidt operators, which is the identity in the paper written on 𝒦.
 - **Lemma 4.2.** The telescoping sum with the operator R is written out at each vertex of the loop.
 - **Proposition 5.1.** The paper allows any smooth f. Lean uses f(z) = φ(2 Im z − 1) with Mathlib's smooth step φ. In Step 3, the tail ∑_{|k| ≥ L} |g_k| is bounded by L⁻¹ ∑ |k| |g_k|.

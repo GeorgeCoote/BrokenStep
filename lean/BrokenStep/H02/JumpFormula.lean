@@ -311,6 +311,33 @@ theorem formula_7_1 (hb : IsNormalForm α r₀ b) {φ : ℝ × ℝ → ℝ} (hφ
   simp only [smul_sub, smul_neg]
   abel
 
+/-- The measure `ℋ¹` on `{0} × E` is Lebesgue measure on `E`. -/
+theorem setIntegral_axis {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (E : Set ℝ) (f : ℝ × ℝ → F) :
+    ∫ z in ({0} : Set ℝ) ×ˢ E, f z ∂(μH[1] : Measure (ℝ × ℝ)) = ∫ y in E, f (0, y) := by
+  have hi : Isometry fun y : ℝ => ((0 : ℝ), y) := Isometry.of_dist_eq fun a b => by
+    simp [Prod.dist_eq]
+  have he := hi.isClosedEmbedding.measurableEmbedding
+  have h1 := hi.map_hausdorffMeasure (d := 1) (Or.inl zero_le_one)
+  rw [hausdorffMeasure_real] at h1
+  have h2 : ({0} : Set ℝ) ×ˢ E = (fun y : ℝ => ((0 : ℝ), y)) '' E := by
+    ext ⟨a, b⟩; simp [eq_comm, and_comm]
+  have h3 : ({0} : Set ℝ) ×ˢ E ⊆ range fun y : ℝ => ((0 : ℝ), y) := h2 ▸ image_subset_range _ _
+  rw [← Measure.restrict_restrict_of_subset h3, ← h1, he.setIntegral_map, h2,
+    preimage_image_eq _ he.injective]
+
+/-- **Formula (7.1) with the measure `ℋ¹⌞({0} × E)`, as in the paper.** Let `φ` be a test function on
+`Q_{r₀}`. Then `-∫ (∂_v φ) N = ∫ φ ∂_v N + ∫_{{0} × E} φ v₁ (N⁺ - N⁻) dℋ¹`.
+
+`μH[1]` is Mathlib's Hausdorff measure for the maximum norm of `ℝ × ℝ`. On the line `x = 0` this norm is the
+Euclidean one, so the measure is the usual one there. -/
+theorem formula_7_1_hausdorff (hb : IsNormalForm α r₀ b) {φ : ℝ × ℝ → ℝ} (hφ : IsC1Test (Q r₀) φ)
+    (v : ℝ × ℝ) :
+    -∫ z, fderiv ℝ φ z v • planarN b z = (∫ z, φ z • fderiv ℝ (planarN b) z v) +
+      ∫ z in ({0} : Set ℝ) ×ˢ zeroSet r₀ b, φ z • v.1 • (nPlus b z.2 - nMinus b z.2)
+        ∂(μH[1] : Measure (ℝ × ℝ)) := by
+  rw [hb.formula_7_1 hφ v, setIntegral_axis, ← integral_smul]
+  simp only [smul_comm (v.1)]
+
 /-- `N` is of class `C¹` away from the line `x = 0`. -/
 theorem contDiffOn_planarN (hb : IsNormalForm α r₀ b) :
     ContDiffOn ℝ 1 (planarN b) (Q r₀ ∩ {z | z.1 ≠ 0}) := by

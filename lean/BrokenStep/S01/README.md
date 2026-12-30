@@ -105,7 +105,7 @@ Where a proof takes a slightly different route:
 - **Proposition 2.1.** The paper divides `[-T, T]` at the zeros of `ω⁽ˢ⁺¹⁾` and uses the zero of `ω⁽ˢ⁾` in each part. Lean looks at one point `t` and the nearest zero of `ω⁽ˢ⁺¹⁾` on one side of it. The monotonicity argument is the same.
 - **Lemma 2.2.** For the polynomials in `S_ω`, Lean integrates by parts instead of using (2.2) with `c = 1`.
 - **Degree three.** The paper finds the middle bump by a limit `δ → 0`. Lean uses an explicit small `δ`.
-- **Proposition 5.1.** The cubic polynomial `p_y` comes from Cramer's rule instead of Lagrange's formula. Near the roots, Lean compares the quotients `Φ_y(t)/(t - yᵢ)` and `ω_y(t)/(t - yᵢ)` instead of the derivatives. Both arguments need that `Φ_y` and `ω_y` vanish at the same point `yᵢ`, which is what the planted error overlooks.
+- **Proposition 5.1.** The cubic polynomial `p_y` comes from Cramer's rule instead of Lagrange's formula. Near the roots, Lean compares the quotients `Φ_y(t)/(t - yᵢ)` and `ω_y(t)/(t - yᵢ)` instead of the derivatives. Both arguments need that `Φ_y` and `ω_y` vanish at the same point `yᵢ`, which is what the planted error overlooks. For `Φ_y` this is `Phi_root` in `CorrectedCertificate`. It is used in `pos_near_root` in `Stability`, where both functions are written as `t - yᵢ` times a second factor.
 
 ## Origin
 

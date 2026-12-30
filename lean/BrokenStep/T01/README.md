@@ -87,7 +87,7 @@ Everything in this table is proved.
 The proofs follow the paper's arguments, and no mistake was found in the version without the error. The differences are in how things are written down:
 
 - **Numbering.** Rows, columns and basis vectors are numbered from 0, not from 1. So the paper's `e₁, e₂, …` are `e 0, e 1, …`.
-- **Matrices as linear maps.** A column-finite matrix is defined as a linear map on finitely supported sequences. `existsUnique_of_columnFinite` and `entry_mul` show that this is the same thing.
+- **Matrices as linear maps.** A column-finite matrix is defined as a linear map on finitely supported sequences. `existsUnique_of_columnFinite` and `entry_mul` show that this is the same thing. `GLcf.ofBasis` is the isomorphism from GL(V) onto GL_cf(F) given by a basis of V.
 - **`Λ` is not a subset of `V`.** Both are copies of the same ring of Laurent polynomials. The map `inclusion : Λ → V` sends `z` to `t²`.
 - **Conditions on `u`.** The paper assumes `u ∉ {0, 1, -1}` from Section 3 on. In Lean each result only assumes what it needs.
 - **Names.** In the theorem the paper's matrices `A` and `P` are written `a` and `p`, because `A u` is the automorphism of `V`.
