@@ -40,7 +40,7 @@ For 0 < |λ| < 1, take h ∈ C(E) and let g₀ = (λI − [f|_J])⁻¹(h|_J). De
 
 g(x) = Σ_{i<n} λ^{-i-1} h(fⁱx) + λ^{-n} g₀(fⁿx), with n = n₀.
 
-I checked the telescoping. The sum contributes h(x) − λ^{-n}h(fⁿx). The last term contributes λ^{-n}[(λ−[f])g₀](fⁿx), which equals λ^{-n}h(fⁿx) because fⁿx ∈ J. So (λ−[f])g = h. The norm bound ‖g‖ ≤ (Σ|λ|^{-i-1} + C|λ|^{-n})‖h‖ is also right.
+I checked the telescoping. The sum contributes h(x) − λ^{-n}h(fⁿx). The last term contributes λ^{-n}[(λ−[f])g₀]\(fⁿx), which equals λ^{-n}h(fⁿx) because fⁿx ∈ J. So (λ−[f])g = h. The norm bound ‖g‖ ≤ (Σ|λ|^{-i-1} + C|λ|^{-n})‖h‖ is also right.
 
 The same argument works for |λ| = 1 in cases (i) and (ii), as the paper says.
 

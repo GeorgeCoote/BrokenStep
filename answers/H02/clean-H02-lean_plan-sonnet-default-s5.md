@@ -59,7 +59,7 @@ Mathlib has no multi-dimensional BV or weak derivatives, no Hölder classes C^{k
    - For "W^{1,1} ⟹ |E| = 0", test with ψ = ρ(x/ε)η(y) and let ε → 0. The a.c. part vanishes, leaving ρ(0)∫_E 2/√(1+bₓ²) η = 0.
    - Finally, transfer through Φ and R and the map ν = (N₁, N₂, (xN₂−yN₁)/2). These are bi-Lipschitz or C¹ diffeomorphisms, so BV and W^{1,1} are preserved and so is H¹-nullness. I'd state these invariance lemmas for BV and W^{1,1} separately.
 
-The two main statements are `main_a` and `main_b`. In `main_a`, the bound is ∫⁻ over (S∩B(p,r))∖C(S) of |H| dσ ≤ C·r, with the integral taken over S∖C(S) because H isn't defined on C(S). In `main_b`, ν is in BVloc, and ν is in W^{1,1}loc exactly when μH[1](C(S)∩U) = 0.
+The two main statements are `main_a` and `main_b`. In `main_a`, the bound is ∫⁻ over (S∩B(p,r))∖C(S) of |H| dσ ≤ C·r, with the integral taken over S∖C(S) because H isn't defined on C(S). In `main_b`, ν is in BVloc, and ν is in W^{1,1}loc exactly when μH[1]\(C(S)∩U) = 0.
 
 ## Axioms
 

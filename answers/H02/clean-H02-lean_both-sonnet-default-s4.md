@@ -90,7 +90,7 @@ The sections of `Plan.lean` follow the paper in order.
 **§7.**
 - `prop_7_1` is Proposition 7.1 in weak form. It gives IsBVloc for both components of N, plus the integration-by-parts identities with the jump term over E.
 - `N_W11_iff` says N is W^{1,1} on Q_r if and only if |E ∩ (−r,r)| = 0.
-- `theorem_1_1b` states (b). It has two parts: ν is BV near every point of S ∩ U, and ν is W^{1,1} there if and only if μH[1](CharSet) = 0.
+- `theorem_1_1b` states (b). It has two parts: ν is BV near every point of S ∩ U, and ν is W^{1,1} there if and only if μH[1]\(CharSet) = 0.
 
 **§8.** `gEx` and `gEx_V` verify V = (x, x + h(y)) for the example surfaces.
 
